@@ -1,0 +1,33 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      imagePullSecrets:
+        - name: harbor-argo
+      containers:
+        - name: {{ .Release.Name }}
+          image: "{{ .Values.imagen_frontend }}"
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+  #strategy:
+  #  canary:
+  #    steps:
+  #      - setWeight: 20            # Primero 20% de usuarios con nueva versión
+  #      - pause: {}   # Pausa para observación
+  #      - setWeight: 100           # Luego 100% usuarios

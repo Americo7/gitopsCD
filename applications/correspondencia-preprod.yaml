@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: correspondencia-preprod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@gitlab.agetic.gob.bo:ci-cd-pruebas/gitops-gestion-academica.git
+    targetRevision: master
+    path: projects/correspondencia
+    helm:
+      valueFiles:
+        - values-preprod.yaml
+  destination:
+    server: https://10.188.106.24:6443
+    namespace: correspondencia
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

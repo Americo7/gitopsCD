@@ -1,0 +1,37 @@
+{{- if .Values.imagen_backend_reclamos }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-backend
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-backend
+      annotations:
+        {{- toYaml .Values.vaultAnnotations | nindent 8 }}
+    spec:
+      serviceAccountName: {{ .Values.serviceAccountName | default "default" }}
+      imagePullSecrets:
+        - name: harbor-creds
+      containers:
+        - name: {{ .Release.Name }}-backend
+          image: "{{ .Values.imagen_backend_reclamos }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          command: ["/bin/sh", "-c", ". /vault/secrets/env_vars.sh && node dist/src/main"]
+          volumeMounts:
+            - name: nfs-volume
+              mountPath: {{ .Values.nfs.mountPath }}
+      volumes:
+        - name: nfs-volume
+          nfs:
+            server: {{ .Values.nfs.server }}
+            path: {{ .Values.nfs.path }}
+
+{{- end }}

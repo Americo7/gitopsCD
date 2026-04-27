@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gestion-academica-preprod
+  namespace: argocd
+spec:
+  destination:
+    namespace: frontend
+    server: https://10.188.106.58:6443 
+  source:
+    repoURL: git@gitlab.agetic.gob.bo:ci-cd-pruebas/gitops-gestion-academica.git
+    targetRevision: master  # o main, según la rama que usaste
+    path: projects/gestion-academica
+    helm:
+      valueFiles:
+        - values-preprod.yaml
+  project: default
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true

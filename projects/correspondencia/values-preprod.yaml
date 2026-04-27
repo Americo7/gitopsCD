@@ -1,0 +1,7 @@
+imagen_frontend: "putic.work.gd/frontend/correspondencia-frontend:087cf80e@sha256:0dc7dc8d2681ea5437b5173e7b7e294d43cd33dc08dcf489f6a21e4ee7016ebe"
+ingress:
+  enabled: true
+  host: correspondencia.10.188.106.85.nip.io
+service:
+  port: 80
+imagen: putic.work.gd/frontend/correspondencia:ac1adfa4@sha256:ed42cc30178bc495372de299a90e9cacf1690884db5a314b3851536812704daa

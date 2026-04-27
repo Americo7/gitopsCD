@@ -1,0 +1,29 @@
+imagen_frontend_reclamos: "" # vacío para que no despliegue el frontend
+#imagen_backend_reclamos: putic.work.gd/reclamos/gestion-reclamos-backend:ce5101c
+imagen_backend_reclamos: putic.work.gd/reclamos/gestion-reclamos-backend:f77d7716@sha256:3398f2a5832174e5490b7efa8f3971c3983b341766c885a134a8d2adfb8e9681
+#imagen_backend_reclamos: putic.work.gd/reclamos/gestion-reclamos-backend:c125330@sha256:5bb5e3c1dc9dcf7dcfc72905090759f7fe08436ba7ba98f23ea79aaea619f3a2
+
+vaultAnnotations:
+  vault.hashicorp.com/agent-inject: 'true'
+  vault.hashicorp.com/agent-init-first: "true"
+  vault.hashicorp.com/agent-pre-populate-only: 'true'
+  vault.hashicorp.com/auth-path: auth/kubernetes
+  vault.hashicorp.com/role: 'reclamos-demo-role'
+  #vault.hashicorp.com/auth-path: auth/kubernetes-remote
+  #vault.hashicorp.com/role: 'backend-reclamos-role'
+  #vault.hashicorp.com/vault-addr: "http://10.188.106.76:8200"
+  #vault.hashicorp.com/agent-inject-secret-env_vars.sh: 'secret/data/reclamos-backend'
+
+  vault.hashicorp.com/agent-inject-template-env_vars.sh: |-
+    #!/bin/sh
+    {{- with secret "secret/data/reclamos-backend" -}}
+    {{ range $k, $v := .Data.data }}
+    export "{{ $k }}"="{{ $v }}"
+    echo "{{ $k }}"="{{ $v }}" >> /home/node/app/.env
+    {{- end }}
+    {{- end }}
+nfs:
+  server: 10.188.106.84
+  path: /export/nfs-data
+  mountPath: /mnt/nfs # 
+serviceAccountName: reclamos-demo-sa

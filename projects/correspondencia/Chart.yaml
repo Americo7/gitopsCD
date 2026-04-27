@@ -1,0 +1,4 @@
+apiVersion: v2
+name: correspondencia-frontend
+version: 1.0.0
+description: Despliegue de correspondencia frontend

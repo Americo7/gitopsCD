@@ -1,0 +1,4 @@
+imagen_frontend_reclamos: putic.work.gd/reclamos/gestion-reclamos:a34eca5@sha256:1b6ca6e1fccd05a489b9033e2820670a03697a01e8045c0a067c893e81d00d16
+imagen_backend_reclamos: "" # vacío para que no despliegue el backend
+#imagen: putic.work.gd/frontend/gestion-reclamos:a34eca5@sha256:3a33d881b2670feb3c4252151990f6dd3763e71a0fb5626e74ea6de44d1a4e30
+#imagen-frontend: putic.work.gd/reclamos/gestion-reclamos-frontend:a34eca5@sha256:5b8c6cdcdc10f4426975574743f1ebfb92a019d20e271cbe61d5bd0f7f8c3334

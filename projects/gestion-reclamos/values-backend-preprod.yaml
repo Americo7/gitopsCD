@@ -1,0 +1,24 @@
+imagen_frontend_reclamos: "" # vacío para que no despliegue el frontend
+imagen_backend_reclamos: putic.work.gd/reclamos/gestion-reclamos-backend:c125330@sha256:5bb5e3c1dc9dcf7dcfc72905090759f7fe08436ba7ba98f23ea79aaea619f3a2
+vaultAnnotations:
+  vault.hashicorp.com/agent-inject: 'true'
+  vault.hashicorp.com/agent-init-first: "true"
+  vault.hashicorp.com/agent-pre-populate-only: 'true'
+  vault.hashicorp.com/auth-path: auth/kubernetes
+  vault.hashicorp.com/role: 'reclamos-preprod-role'
+  vault.hashicorp.com/agent-inject-template-env_vars.sh: |-
+    #!/bin/sh
+    {{- with secret "secret/data/reclamos-backend-preprod" -}}
+    {{ range $k, $v := .Data.data }}
+    export "{{ $k }}"="{{ $v }}"
+    echo "{{ $k }}"="{{ $v }}" >> /home/node/app/.env
+    {{- end }}
+    {{- end }}
+  vault.hashicorp.com/agent-inject-secret-env_vars.sh: "secret/data/reclamos-backend-preprod"
+
+nfs:
+  server: 10.188.106.84
+  path: /export/nfs-data
+  mountPath: /mnt/nfs
+
+serviceAccountName: reclamos-preprod-sa

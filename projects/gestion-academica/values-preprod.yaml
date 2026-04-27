@@ -1,0 +1,6 @@
+imagen_frontend: putic.work.gd/frontend/gestion-academica:a88e357e@sha256:cfee04514a1fdda0a732f943225b3816964834bcbe54451e6378634b82749bab
+ingress:
+  host: gestion-academica.REPLACEME.agetic.gob.bo
+image:
+  repository: putic.work.gd/frontend/gestion-academica
+  tag: 7b60e9d7

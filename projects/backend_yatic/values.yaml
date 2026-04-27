@@ -1,0 +1,7 @@
+#imagen_backend: putic.work.gd/frontend/yatic-backend-pruebas:eb91263
+imagen_backend: putic.work.gd/frontend/yatic-backend-pruebas:eb91263@sha256:ca7bb7d2139473cd2374bf71d581a3d3ec994f2bf25dab2d478777cde87e17f7
+env:
+  - name: NODE_ENV
+    value: production
+  - name: LOG_LEVEL
+    value: debug
